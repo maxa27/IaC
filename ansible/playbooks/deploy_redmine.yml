@@ -1,0 +1,62 @@
+---
+- name: Deploy Redmine application
+  hosts: webservers
+  become: yes
+  vars:
+    redmine_port: 3000
+    redmine_version: "latest"
+  tasks:
+    - name: Create directory for Redmine data
+      file:
+        path: /opt/redmine
+        state: directory
+        mode: '0755'
+
+    - name: Stop existing Redmine container if running
+      docker_container:
+        name: redmine
+        state: absent
+      ignore_errors: yes
+
+    - name: Pull Redmine Docker image
+      docker_image:
+        name: "redmine:{{ redmine_version }}"
+        source: pull
+
+    - name: Run Redmine container
+      docker_container:
+        name: redmine
+        image: "redmine:{{ redmine_version }}"
+        state: started
+        restart_policy: always
+        ports:
+          - "{{ redmine_port }}:3000"
+        env:
+          REDMINE_DB_POSTGRES: "{{ db_host }}"
+          REDMINE_DB_PORT: "{{ db_port }}"
+          REDMINE_DB_DATABASE: "{{ db_name }}"
+          REDMINE_DB_USERNAME: "{{ db_user }}"
+          REDMINE_DB_PASSWORD: "{{ db_password }}"
+          REDMINE_SECRET_KEY_BASE: "{{ lookup('password', '/dev/null length=64 chars=ascii_letters,digits') }}"
+        volumes:
+          - /opt/redmine/files:/usr/src/redmine/files
+          - /opt/redmine/plugins:/usr/src/redmine/plugins
+
+    - name: Wait for Redmine to start
+      wait_for:
+        port: "{{ redmine_port }}"
+        delay: 10
+        timeout: 120
+
+    - name: Check Redmine container status
+      docker_container_info:
+        name: redmine
+      register: redmine_container
+
+    - name: Display Redmine status
+      debug:
+        msg: "Redmine is {{ redmine_container.container.State.Status }}"
+
+    - name: Display access information
+      debug:
+        msg: "Redmine is accessible at http://{{ ansible_host }}:{{ redmine_port }}"

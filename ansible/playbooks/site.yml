@@ -1,0 +1,11 @@
+---
+- name: Complete deployment of Redmine infrastructure
+  hosts: webservers
+  gather_facts: yes
+  tasks:
+    - name: Display target hosts
+      debug:
+        msg: "Deploying to {{ inventory_hostname }} ({{ ansible_host }})"
+
+- import_playbook: setup_docker.yml
+- import_playbook: deploy_redmine.yml

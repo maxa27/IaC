@@ -1,0 +1,16 @@
+# Yandex Cloud credentials
+# Get your OAuth token from: https://oauth.yandex.ru/authorize?response_type=token&client_id=1a6990aa636648e9b2ef855fa7bec2fb
+yandex_token     = "your-oauth-token-here"
+yandex_cloud_id  = "your-cloud-id"
+yandex_folder_id = "your-folder-id"
+yandex_zone      = "ru-central1-a"
+
+# SSH public key for VM access
+# Generate with: ssh-keygen -t rsa -b 4096
+ssh_public_key = "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQD... your-public-key"
+
+# PostgreSQL database password
+db_password = "change-me-to-strong-password"
+
+# Number of web server instances
+instance_count = 2

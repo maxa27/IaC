@@ -1,0 +1,11 @@
+# Ansible inventory with real IPs
+inventory/hosts.yml
+
+# Ansible vault files
+*.vault
+
+# Retry files
+*.retry
+
+# Log files
+*.log

@@ -1,0 +1,17 @@
+all:
+  children:
+    webservers:
+      hosts:
+        web-server-1:
+          ansible_host: <IP_ADDRESS_FROM_TERRAFORM_OUTPUT>
+        web-server-2:
+          ansible_host: <IP_ADDRESS_FROM_TERRAFORM_OUTPUT>
+  vars:
+    ansible_user: ubuntu
+    ansible_ssh_private_key_file: ~/.ssh/id_rsa
+    # Database connection details (from Terraform outputs)
+    db_host: <DB_HOST_FROM_TERRAFORM_OUTPUT>
+    db_name: redmine
+    db_user: redmine
+    db_password: <DB_PASSWORD_FROM_TERRAFORM_VARS>
+    db_port: 6432
